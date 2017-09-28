@@ -1,0 +1,198 @@
+DROP TABLE IF EXISTS `Member`;
+
+CREATE TABLE `Member` (
+	'MID' Varchar (5) Primary Key,
+	'MPassword' Varchar (16) Not Null,
+	'MName' Varchar (45) Not Null,
+	'MAddress' Varchar (200) Not Null,
+	'MTel' Varchar (8) Not Null,
+	'MEmail' Varchar (45) Not Null,
+	'MGender' Varchar (1) Not Null,
+	'MDOB' Date Not Null,
+	'MHKID' Varchar (8) Not Null
+)
+
+/*Data for the table `Member` */
+
+insert  into `customers`(`MID`,`MPassword`,`MName`,`MAddress`,`MTel`,`MEmail`,`MGender`,`MDOB`,`MHKID`) values 
+
+MID	MPassword	MName	MAddress	MTel	MEmail	MGender	MDOB	MHKID
+(M0001, 2315643, Chan Tai Man, Flat E, 20/F, Blk 3, Rainbow Garden, 3 Choi Hung Road, Choi Hung, 20165343, chantaiman@gmail.com, M, 1978-04-01, D8467283)
+(M0002, 12385156153, Evelyn Li Wai Wai, Flat 3, 30/F, Blk 3, Phase 2, Tai Wu Garden, Tai Wu, 94652335, evewaiwai@yahoo.com.hk, F, 1983-05-06, E4621860)
+(M0003, 1268561, Fred Fan Chun Chun, Rm 797, 17/F, Blk 7, Happy Garden, Happy Valley, 61238450, fredd1223@hotmail.com, M, 1994-12-23, M2913680)
+(M0004, sf fjwiddf, Mark Mak, Flat 803, 8/F, Champion Building, Tsim Sha Tsui, 51348207, makmarkmak@gogo.com, M, 1997-03-26, Y9132056)
+(M0005, 123515als, Cindy Sin, Rm 1503, 15/F, Fourseas Building, Jordon, 84126238, cindysinsin@yahoo.com.hk, F, 1995-12-25, Y2349702)
+(M0006, 123sgdg5646, Ng Hou Teng, Flat E, 23/F, Fantastia, 2 Utopia Road, Hong Kong, 26845318, houtengng@yahoo.com, M, 1987-12-12, D1892375)
+(M0007, asdc23126s, Wong Hiu Hiu, Rm 7, 10/F, Sad Building, 23 Happy Street, Central, 23684871, hiuhiuwong@gmail.com, F, 1988-12-23, Y1223710)
+(M0008, 123ad45, Chris Wong Xin Heng, Flat 7, 77/F, The Paramount, 77 Hudson Road, North Point, 61238562, chriswong@hotmail.com, M, 1989-02-03, M624862A)
+(M0009, 123156156, Mary Chan Siu Mei, Flat 9, 9/F, The Galaxia, 99 Pue Road, TaiKoo, 56231894, chanmary@yahoo.com.hk, F, 1970-06-04, D499831C)
+(M0010, a123s5ccs, Cheung Mei Ling, Flat B, 10/F, The Gatsby, 10 Henderson Road, Central, 59632154, meimeicheung@hotmail.com, F, 1982-08-20, M9453210)
+/*Table structure for table `Book` */
+
+DROP TABLE IF EXISTS `Book`;
+
+Create Table Book (
+	ISBN char (13) Primary Key,
+	Book_Title Varchar (90) Not Null,
+	Author Varchar (45) Not Null,
+	PID Varchar (5) Not Null,
+	Category Varchar (20) Not Null,
+	Publishing_Date Date Not Null,
+	Price Decimal (2) Not Null,
+	Cost Decimal (2) Not Null,
+	SAmount Int Not Null,
+	FOREIGN KEY (`PID`) REFERENCES `Publisher` (`PID`)
+)
+
+
+/*Data for the table `Book` */
+
+insert  into `Book`(ISBN,Book_Title,Author,PID,Category,Publishing_Date,Price,Cost, SAmount) values 
+
+( '9155958142948', 'The History of Food', 'John Williams', 'P0006', 'Non Fiction', '1992-03-14', 200, 0, 0),
+( "9475106076252", 'A Day in China", "Mao", "P0008", "Fiction", "1999-07-01", 220, 180, 60),
+( "9572949251057", 'How to Eat a Cake Elegantly", "Jonathan Potter", "P0007", "Non Fiction", "2008-05-17", 120, 60, 1),
+( "9683153123156", 'Idioms Dictionary", "Robert Bruntman", "P0010", "Non Fiction", "2003-12-26", 199, 140, 67),
+( "9781484110980", 'Pride and Prejudice", "Jane Austen", "P0001", "Fiction", "2013-01-20", 100, 60, 10),
+( "9782005432011", 'Criminology", "Benedict Hudson", "P0004", "Non Fiction", "2016-04-14", 228, 140, 30),
+( "9783161484100", 'Emma, "Jane Austen", "P0002", "Fiction", "2011-12-16", 110, 60, 5),
+( "9786432001524", 'How Science Works", "John Freeman", "P0005", 'Non Fiction', "2016-06-06", 299, 200, 6),
+( "9788020014085", 'Jane Eyre", "Charlotte Bronte", "P0003", "Fiction', "2009-03-26", 120, 80, 22),
+( "9816215618943", '1001 Ways to Make People Fall Asleep", "Hugo Victor', 'P0009', "Non Fiction", "2007-12-30", 160, 120, 80)
+
+DROP TABLE IF EXISTS `Staff`;
+
+Create Table Staff (
+	SID Varchar (5) Primary Key,
+	SName Varchar (45) Not Null,
+	SAddress Varchar (200) Not Null,
+	STel Varchar (8) Not Null,
+	SEmail Varchar (45) Not Null,
+	SGender Varchar (1) Not Null,
+	SDOB Date Not Null,
+	SHKID Varchar (8) Not Null,
+	SSalary Int Not Null,
+	SStartworkdate Date Not Null
+)
+
+insert  into `Staff`(SID,SName,SAddress,STel,SEmail,SGender,SDOB,SHKID,SSalary,SStartworkdate) values 
+(S0005, Tsang Man Man, Flat E, 23/F, GHI Court, 33 XYZ Street,  Ngau Chi Wan, 94381238, tsangmanman@yahoo.com, M, 1978-07-08, D1265318, 25000, 00050),
+(S0001, Chan Siu Mei, Flat H, 10/F, ABC Building, 9 ABC Street, Mei Foo, 53226485, meimei@rocketmail.com, F, 1970-06-06, D5264202, 20000, S00010),
+(S0002, Wong Siu Ming, Flat B, 6/F, DEF Garden, 6 Jordan Street, Jordan, 34126832, chansiuming@hotmail.com, M, 1986-01-05, M1268623, 16000, S00020),
+(S0003, Chan Mei Mei, Flat 6, 16/F, BHC Building, 32053202, linglingchan@gmail.com, F, 1983-03-06, M350664A, 17000, S00030),
+(S0004, Retake Chan Zoi Sou, Flat D, 36/F, DEF Building, 60 EF Street, Yuen Long, 60558913, retakechan@hotmail.com, M, 1966-06-06, C6312658, 13000, S00040)
+
+DROP TABLE IF EXISTS `Publisher`;
+
+Create Table Publisher (
+	PID Varchar (5) Primary Key,
+	PName Varchar (45) Not Null,
+	PAddress Varchar (200) Not Null,
+	PTel Varchar (8) Not Null,
+	PEmail Varchar (45) Not Null,
+	PWebsite Varchar (45) Not Null,
+	PContact Varchar (45) Not Null
+)
+
+Insert into `Publisher` (PID, PName, PAddress, PTel, PEmail, PWebsite, PContact) values
+(P0001, Oxford University Press, Rm 236, 2/F, Tat Chee Avenue, Kowloon Tong, 23015642, info@oxfordpress.com, www.oxforduniversitypress.com, Mandy Chan),
+(P0002, Longman Ltd, Rm 2602, 26/F, Delta Industrial Building, 68 Wing Wing Road, Kwun Tong, 25203520, contactme@longman.com, www.longman.com, Candy Ching),
+(P0003, Chinese University Press, Rm 1602, 16/F, Run Run Shaw Building, 3 University Road, Chinese University of Hong Kong, 23450238, contact@cuhk.edu.hk, www.chineseuniversitypress.com, Cliff Cheng),
+(P0004, Little Rocket Publications Ltd, Rm 1601, 20/F, Delta Building, 3 Reading Street, Central, 34520538, contact@littlerocketpubltd.org, www.littlerocketpublicationsltd.org, Fred Chan),
+(P0005, Children Book Publications Ltd, Rm 2602, 30/F, Red Children Building, 30 Dolly Road, Sheung Wan, 50346231, contactme@childrenbookpubltd.org, www.childrenbookpubltd.org, Mabel Lee),
+(P0006, Einsteinium Publications Ltd, Rm 01, 2/F, Hydrogen Building, 3 Magnesium Street, Kwai Fong, 36296123, contactme@epl.org, www.einsteiniumpubltd.org, Evelyn Chau),
+(P0007, Francium Press Ltd, Rm 04, 5/F, Silicon Building, 5 Nitrogen Street, Diamond Hill, 65238153, contactme@fpl.org, www.franciumpressltd.org, Ivy Tang),
+(P0008, Americium Publications Ltd, Rm 05, 6/F, Chlorine Building, 35 Chloride Street, Tin Shui Wai, 62328612, info@americumpubltd.org, www.americumpubltd.org, Rutherford Chan),
+(P0009, Vanadium Press Ltd, Rm 10, 40/F, Sulphur Building, 18 Phosphorus Street, Wan Chai, 64238888, info@vanadiumpressltd.org, www.vanadiumpressltd.org, Chris Wong),
+(P0010, Barium Press Ltd, Rm 28, 3/F, Beryllium Building, 19 Argon Street, Sau Kei Wan, 23618186, info@bariumpressltd.org, www.bariumpressltd.org, Platinum Chan)
+
+DROP TABLE IF EXISTS `Transaction`;
+
+Create Table Transaction (
+	TID	Varchar (5) Primary Key,
+	TDate Date Not Null,
+	TTotal Decimal Not Null,
+	PaymentMethod Varchar (20) Not Null,
+	Delivery Bit Not Null,
+	Delivery_Status Varchar(12) Not Null
+	FOREIGN KEY (`SID`) REFERENCES `Staff` (`SID`),
+	FOREIGN KEY (`MID`) REFERENCES `Member` (`MID`)
+)
+
+Insert into `Transaction`(TID, TDate, TTotal, PaymentMethod, Delivery, Delivery_Status, MID, SID) values 
+(T0001, 2016-08-01, 160, Credit Card, TRUE, Received, M0003, S0001),
+(T0002, 2016-08-02, 100, Visa/Master, TRUE, Delivering, M0003, S0001),
+(T0003,2016-08-03,120,EPS,FALSE,,M0001,S0002),
+(T0004,2016-08-04,640,Paypal,TRUE,Warehouse,M0005,),
+(T0005, 2016-08-04, 500, Credit Card, TRUE, Transferring, M0010, S0004),
+(T0006,2016-08-05,120,Cash,FALSE,,,),
+(T0007,2016-08-05,240,EPS,FALSE,,M0007,S0003),
+(T0008, 2016-08-06, 567, Cash, TRUE, Warehouse, M0008, S0002),
+(T0009,2016-08-07,228,Cash,FALSE,,,),
+(T0010,2016-08-08,220,Visa/Master,TRUE,Transferring,M0009)
+
+DROP TABLE IF EXISTS `Transaction_Details`;
+
+Create Table Transaction_Details (
+	ISBN char (13) Primary Key,
+	TID Varchar (5) Primary Key, 
+	Quantity Int Not Null 
+	FOREIGN KEY (`TID`) REFERENCES `Transaction` (`TID`),
+	FOREIGN KEY (`ISBN`) REFERENCES `Book` (`ISBN`)
+)
+
+Insert into `Transaction_Details` (ISBN,TID,Quantity) valuess
+(9155958142948,T0004,1),
+(9475106076252,T0004,1),
+(9475106076252,T0010,1),
+(9572949251057,T0003,1),
+(9572949251057,T0006,1),
+(9683153123156,T0008,3),
+(9781484110980,T0002,1),
+(9781484110980,T0004,1),
+(9781484110980,T0005,5),
+(9782005432011,T0009,1),
+(9788020014085,T0004,1),
+(9788020014085,T0007,2),
+(9816215618943,T0001,1)
+
+/* It is to find out the number of books sold of each book. */
+
+Create view Books_Sold as
+SELECT Count(*) AS Number_of_Books_Sold, Transaction_Details.ISBN
+FROM Transaction_Details
+GROUP BY Transaction_Details.ISBN
+
+/*It is to find out the books customers have never bought.*/
+
+Create view Books_No_One_Buy as
+SELECT ISBN FROM Book
+WHERE Book.ISBN not in (Select ISBN from Books_Sold)
+
+/*It is to find out which book has to refill. */
+
+Create view Books_Out_of_Stock as
+SELECT Book_Title, SAmount
+FROM Book
+WHERE SAmount = 0
+
+/*It is to generate receipt for each transaction. */
+
+Create view Generate_Receipt as
+SELECT Member.MName, Transaction.MID, Transaction.TID, Transaction.PaymentMethod, Book.Price, Book.Book_Title, Transaction.TTotal, Transaction_Details.Quantity, Transaction.TDate, Transaction.Delivery, Price*Quantity AS SubTotal, SubTotal*0.95 AS AfterDiscount
+FROM Book, [Transaction], Transaction_Details, Member
+WHERE Book.ISBN = Transaction_Details.ISBN and Transaction.MID = Member.MID and Transaction.TID = Transaction_Details.TID and Member.MID= Transaction.MID and Transaction.TID="T0008"
+
+/*It is to find out how much money Bookstore earns after a month.*/
+
+Create view Monthly_Report as
+SELECT sum(Price*Number_of_Books_Sold) AS Profit, sum(Cost*Number_of_Books_Sold) AS BookCost, (Profit - BookCost) AS NetProfit
+FROM Book, Books_Sold
+WHERE Book.ISBN=Books_Sold.ISBN
+
+/*It is to find out what is/are the most popular book(s) and refill the stock or predict the future trend. */
+
+Create view Most_Popular_Book as
+SELECT Book_Title, Number_of_Books_Sold
+FROM Book, Books_Sold
+WHERE Book.ISBN=Books_Sold.ISBN and number_of_books_sold=(SELECT max(number_of_books_sold) from Books_Sold)
